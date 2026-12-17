@@ -1,4 +1,5 @@
 ## Walsh Ceilings and Partitions site
+
 - All business facts, photos, services, Our Work galleries and FAQs live in src/data/*; components never hard-code them, so content changes are data-only.
 - Photos are WebP files in public/images/ (an -800 and, where the original was big enough, a -1600 version) referenced via src/data/images.ts. Missing files render a "photo to be supplied" placeholder.
 - URLs match the old Landingsite site (/services/ceilings, /services/partitions, /services/plastering, /services/tape-jointing, /our-work, /reviews, /contact). Don't rename them: Google rankings and old links depend on them. Keep public/sitemap.xml in step with the pages.
@@ -7,7 +8,8 @@
 - Router scrollRestoration is off; useRouteEffects in Layout handles scroll-to-top and #hash scrolling.
 
 # Rules for Claude Code
-- Start every session with git pull.
+
+- A session-start hook pulls the latest `main` and shows HANDOVER.md. Before your final reply in every session that changed anything or learned something about the site, update HANDOVER.md (where things are, what is waiting and on whom, next steps; replace old items) and push it.
 - Commit and push straight to main for normal changes (wording, photos, content, small layout tweaks); main is live and the owner prefers speed. Use a branch and ask before merging only for risky changes: form submission, security headers, packages, outside services, hosting, or large redesigns.
 - Make the smallest change that achieves each request. Do not restyle or rewrite anything that wasn't mentioned.
 - Change content in the src/data files, not in components.
@@ -23,6 +25,7 @@
 - The site has no logins, admin, database, uploads or API of its own, which removes most of the standard "20 security checks". Adding any of these needs asking first, and then the matching checks in the site-health-check skill become required.
 
 # Hosting
+
 - Hosted on Cloudflare Workers. GitHub Actions deploys it: the "Check site" workflow runs every check on a push to main and then `npx wrangler deploy --name walshceilingspartitions` (needs the CLOUDFLARE_API_TOKEN repo secret; keep `--name`, the build's generated config uses a different Worker name). Cloudflare Workers Builds is not connected. See README.md.
 - After every push to main, wait for the "Check site" run on that commit to finish, including its "Deploy to Cloudflare" step (public API: https://api.github.com/repos/Bentleys6/walshceilingspartitions/actions/runs?head_sha=<sha>; about 1–2 minutes). Only tell the owner a change is live once it succeeded. If it fails, read the job log, fix it and say what happened.
 - Security headers for pages are set in src/lib/security-headers.ts (applied in src/server.ts); public/_headers only reaches static files (images caching, nosniff, HSTS). Nitro adds long-lived caching for /assets/* at build time.
