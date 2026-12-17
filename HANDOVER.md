@@ -11,6 +11,8 @@ _Last updated: 17 December 2026_
 
 ## Waiting on
 
+- **Noah: deploys are broken.** Cloudflare rejects the `CLOUDFLARE_API_TOKEN` secret in this repo ("Invalid access token", 17 Dec). Make a new token (Cloudflare → My Profile → API Tokens → Create Token → "Edit Cloudflare Workers"), paste it into GitHub → this repo → Settings → Secrets and variables → Actions → `CLOUDFLARE_API_TOKEN` → Update, then re-run the latest failed "Check site" run. Main is ahead of what's deployed until then.
+
 - **Daniel:** his own free Web3Forms account and access key (`formKeys.client` is empty, so forms say "please call us").
 - **Daniel:** a real photo of a metal stud frame (the section is text-only, the homepage card shows a line drawing).
 - **Noah:** check where the domain is registered (the Drive note says "walshceilingsandpartitions.co.uk" with "and"; the live site has no "and").
