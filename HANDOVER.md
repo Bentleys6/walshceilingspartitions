@@ -6,12 +6,10 @@ _Last updated: 17 December 2026_
 
 ## Where things are
 
-- The new site is on `main` and deploys to Cloudflare through GitHub Actions. **www.walshceilingspartitions.co.uk still shows the old Landingsite site**: the domain hasn't been moved yet.
+- The new site is on `main` and deploys to Cloudflare through GitHub Actions (test address: https://walshceilingspartitions.noahbentley.workers.dev). Cloudflare API token replaced 17 Dec. **www.walshceilingspartitions.co.uk still shows the old Landingsite site**: the domain hasn't been moved yet.
 - Security kit in place: headers, `npm run check`, GitHub "Check site", Dependabot, pre-push hook.
 
 ## Waiting on
-
-- **Noah: deploys are broken.** Cloudflare rejects the `CLOUDFLARE_API_TOKEN` secret in this repo ("Invalid access token", 17 Dec). Make a new token (Cloudflare → My Profile → API Tokens → Create Token → "Edit Cloudflare Workers"), paste it into GitHub → this repo → Settings → Secrets and variables → Actions → `CLOUDFLARE_API_TOKEN` → Update, then re-run the latest failed "Check site" run. Main is ahead of what's deployed until then.
 
 - **Daniel:** his own free Web3Forms account and access key (`formKeys.client` is empty, so forms say "please call us").
 - **Daniel:** a real photo of a metal stud frame (the section is text-only, the homepage card shows a line drawing).
